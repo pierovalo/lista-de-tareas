@@ -1,0 +1,296 @@
+/* Box sizing global */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Reset body y html */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: grey;
+  text-align: center;
+}
+
+/* Solo splash sin scroll */
+#splash {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  overflow: hidden; /* evitar scroll en splash */
+}
+
+.splash-text {
+  animation: slideInLeft 1.5s ease-out, moveUpFade 2s ease 2s forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes moveUpFade {
+  to { transform: translateY(-200px); opacity: 0; }
+}
+
+/* Ocultar app hasta que termine splash */
+.hidden { display: none; }
+
+#app {
+  opacity: 0;
+  animation: fadeInApp 1.5s ease forwards;
+  animation-delay: 3.5s; /* aparece después del splash */
+  height: 100vh;
+  width: 100vw;
+  overflow: auto; /* permitir scroll si es necesario */
+}
+
+@keyframes fadeInApp {
+  to { opacity: 1; }
+}
+
+/* Layout general con grid para escritorio */
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* izquierda - centro - derecha */
+  gap: 20px;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 20px 40px;
+  max-width: 1400px;
+  margin: 0 auto; /* centra el layout en pantallas grandes */
+  background-color: transparent;
+}
+
+/* Columna lateral */
+.sidebar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* Centro (tareas) */
+.main-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* Caja principal */
+.todo-box {
+  background: white;
+  margin: 20px auto;
+  padding: 25px;
+  max-width: 100%;
+  width: 340px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* Inputs */
+input {
+  padding: 10px;
+  width: 200px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 6px rgba(37,117,252,0.4);
+}
+
+/* Botones */
+button {
+  padding: 10px 14px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #5b0eb0, #1f5edb);
+}
+
+/* Botón eliminar todas */
+#clearAllBtn {
+  background: #ff4d4d;
+}
+
+#clearAllBtn:hover {
+  background: #cc0000;
+}
+
+/* Lista */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  background: #aeaeb3;
+  margin: 10px auto;
+  padding: 12px;
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  animation: fadeInItem 0.5s ease;
+}
+
+@keyframes fadeInItem {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+li.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Fecha y hora */
+#datetime {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Frase motivacional */
+#motivation {
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+/* Contador */
+#taskCounter {
+  margin: 15px 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #222;
+}
+
+/* Barra de progreso */
+.progress-container {
+  width: 90%;
+  max-width: 350px;
+  height: 14px;
+  margin: 10px auto 20px auto;
+  background: #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  transition: width 0.4s ease;
+}
+
+/* Filtros */
+.filters {
+  margin: 15px 0;
+}
+
+.filters button {
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #eee;
+  color: #333;
+  transition: 0.3s;
+}
+
+.filters button:hover {
+  background: #2575fc;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Reloj imagen */
+.motivation-img {
+  max-width: 100%;
+  margin-top: 15px;
+}
+
+/* RESPONSIVO: en pantallas pequeñas, layout horizontal deslizable */
+@media (max-width: 768px) {
+  .app-layout {
+    display: flex;               /* cambia grid a flex */
+    flex-direction: row;         /* fila horizontal */
+    overflow-x: auto;            /* scroll horizontal */
+    scroll-snap-type: x mandatory; /* snap para encajar secciones */
+    -webkit-overflow-scrolling: touch; /* suaviza scroll en iOS */
+    padding: 10px;
+    gap: 20px;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .sidebar, .main-content {
+    flex: 0 0 90vw;              /* cada sección ocupa casi toda la pantalla */
+    max-height: 100vh;
+    scroll-snap-align: start;    /* para que encaje al inicio */
+    overflow-y: auto;            /* scroll vertical interno */
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #fff;
+    padding: 15px 20px;
+  }
+
+  /* Ajustes para inputs y botones */
+  input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  button {
+    width: 100%;
+    margin: 10px 0 0 0;
+  }
+
+  .filters button {
+    margin: 5px 3px;
+  }
+
+  /* Opcional: ocultar scrollbar horizontal para estética */
+  .app-layout::-webkit-scrollbar {
+    display: none;
+  }
+  .app-layout {
+    -ms-overflow-style: none;  /* IE y Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+}

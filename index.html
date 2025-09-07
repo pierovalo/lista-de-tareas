@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <div id="splash">
+    <h1 class="splash-text">Ordena tu vida</h1>
+  </div>
+
+  <!-- Layout general -->
+  <div id="app" class="hidden app-layout">
+    
+    <!-- Columna izquierda -->
+    <aside class="sidebar left">
+      <h2>🕒 Reloj</h2>
+      <canvas id="clock" width="150" height="150"></canvas>
+      <p id="datetime"></p>
+    </aside>
+
+    <!-- Columna central -->
+    <main class="main-content">
+      <h1>✅ Lista de Tareas</h1>
+
+      <div class="todo-container">
+        <input type="text" id="taskInput" placeholder="Escribe una tarea...">
+        <button id="addTaskBtn" type="button">Agregar</button>
+        <button id="clearAllBtn" type="button">Eliminar todas</button>
+      </div>
+
+      <p class="hint">Haz clic en la tarea para marcarla como hecha. ❌ para eliminar.  
+      Doble clic para editar ✏️.</p>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <button data-filter="all">Todas</button>
+        <button data-filter="pending">Pendientes</button>
+        <button data-filter="done">Completadas</button>
+      </div>
+
+      <!-- Lista -->
+      <div class="todo-box">
+        <ul id="taskList"></ul>
+      </div>
+
+      <!-- Contador -->
+      <p id="taskCounter"></p>
+
+      <!-- Barra de progreso -->
+      <div class="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+    </main>
+
+    <!-- Columna derecha -->
+    <aside class="sidebar right">
+      <h2>💡 Motivación</h2>
+      <p id="motivation"></p>
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" 
+           alt="meta" class="motivation-img">
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
